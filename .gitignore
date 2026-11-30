@@ -48,6 +48,7 @@ deploy-tests/
 .workbuddy/
 
 # === 临时文件 / 编辑器 / 发布归档 ===
+start-chat.cmd
 *.tar.gz
 *.tgz
 .*.html

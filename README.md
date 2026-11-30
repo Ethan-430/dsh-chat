@@ -81,7 +81,7 @@ python tests/e2e_d5.py        # 60 项，需 Redis
 ## 安全
 
 - 不提交 `.env`、`*.db`、发布副本；泄露 Key 请立即在 DeepSeek 控制台吊销。
-- Redis 只监听内网并设密码；应用只经 Tailscale tailnet 访问，不开 Funnel / Serve。
+- Redis 只监听内网并设密码；应用只经 Tailscale tailnet 访问（可用 `tailscale serve --bg 8000` 提供仅 tailnet 内网的 MagicDNS HTTPS 供录音与 PWA 安装），绝不开 Funnel。
 - 数据库含密码与会话哈希，备份按敏感数据保管；升级前先备份。
 - 登录限流为单进程内存表，多 worker 部署需改为 Redis 计数；无邮箱验证 / MFA / 审计日志。
 

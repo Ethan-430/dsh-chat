@@ -2,6 +2,11 @@
 
 本文件记录用户可见的变更与重要修复。完整里程碑记录见 `DSH-CHAT-DESIGN.md §10`。
 
+## 2026-11-30 — Tailscale 长期私网通道升级为内网 HTTPS
+
+- **Tailscale tailnet 内网 HTTPS 升级**：启用 MagicDNS HTTPS 证书并通过 `tailscale serve --bg 8000` 将服务反代至仅 tailnet 可达的 HTTPS 443 端口（保持关闭 Funnel、Tailscale SSH，不向公网暴露），支持手机浏览器麦克风录音与 PWA「添加到主屏幕」。
+- **开机自启与网络隔离**：Tailscale 节点启用 `unattended` 无人值守模式，Windows 防火墙新增仅放行 Tailscale 网段的 `TCP 8000` 专用规则；与本机 Redis / 后端 / IndexTTS / TTS worker 自启联动。
+
 ## 2026-11-27 — AI 语音链路端到端验证与修复
 
 - **修复 `/api/voice/status` 路由遮蔽**：`GET /status` 原先注册在 `GET /{message_id}` 之后，`"status"` 被当作消息 ID 做 int 解析导致永远 422；已把 `/status` 提前注册并加注释防回退。
